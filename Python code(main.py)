@@ -1,0 +1,22 @@
+
+import pandas as pd
+
+data = {
+    "Product": ["Laptop", "Mobile", "Tablet", "Keyboard", "Mouse"],
+    "Quantity": [5, 10, 8, 15, 20],
+    "Price": [50000, 20000, 15000, 1000, 500]
+}
+
+df = pd.DataFrame(data)
+
+df["Total_Sales"] = df["Quantity"] * df["Price"]
+
+print("Sales Report")
+print(df)
+
+print("Total Revenue:", df["Total_Sales"].sum())
+print("Average Revenue:", df["Total_Sales"].mean())
+
+df.to_csv("sales_report.csv", index=False)
+
+print("Report exported successfully!")
